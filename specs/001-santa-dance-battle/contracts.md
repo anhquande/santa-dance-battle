@@ -30,7 +30,7 @@ Request: `{requestId, roomId, sessionToken, payload:{ready:boolean}}`. Updates o
 
 ### `host.startRound`
 
-Request: `{requestId, roomId, hostSessionToken, expectedRevision, payload:{mode?,videoId?}}`. Validates 10–40 players, mode progression, local self-produced MP4 availability and beat metadata, no active round, then schedules a shared start. The MP4's embedded soundtrack is the sole round audio source. Response includes round ID/index, mode, local video/audio metadata, `startAtEpochMs`, `durationMs:90000`, `endAtEpochMs`, revision and laptop time.
+Request: `{requestId, roomId, hostSessionToken, expectedRevision, payload:{mode?,videoId?}}`. Validates 2–40 connected players, readiness, mode progression, local self-produced MP4 availability and beat metadata, and no active round, then schedules a shared start. The MP4's embedded soundtrack is the sole round audio source. Response includes round ID/index, mode, local video/audio metadata, `startAtEpochMs`, `durationMs:90000`, `endAtEpochMs`, revision and laptop time.
 
 ### `host.pauseRound` / `host.resumeRound` / `host.endRoom` / `host.advanceRound`
 

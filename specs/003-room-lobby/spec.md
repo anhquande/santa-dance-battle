@@ -10,8 +10,8 @@
 
 ## Requirements
 
-- **RL-001**: The room MUST support 10–40 players, excluding the Host.
-- **RL-002**: The room MUST reject starting with fewer than 10 active players and reject the 41st player with a clear full-room message.
+- **RL-001**: The room MUST support 2–40 players, excluding the Host.
+- **RL-002**: The room MUST reject starting with fewer than 2 active players and reject the 41st player with a clear full-room message.
 - **RL-003**: The Host laptop MUST generate an opaque room ID, short join code, and local join URL/QR.
 - **RL-004**: Joining MUST create a random local guest/session identity; active play MUST NOT require Firebase Authentication.
 - **RL-005**: Players MUST be assigned as evenly as possible to Red and Blue; team counts differ by at most one after a join transaction.
@@ -23,8 +23,8 @@
 
 ## Acceptance criteria
 
-1. **Given** 9 players, **when** the Host presses Start, **then** the game remains in the lobby and explains the 10-player minimum.
-2. **Given** 10–40 players, **when** they join concurrently, **then** the local Host runtime assigns balanced teams and publishes one consistent roster/revision.
+1. **Given** 1 player, **when** the Host presses Start, **then** the game remains in the lobby and explains the 2-player minimum.
+2. **Given** 2–40 players, **when** they join concurrently, **then** the local Host runtime assigns balanced teams and publishes one consistent roster/revision.
 3. **Given** a room already has 40 players, **when** another player joins, **then** the request is refused and existing play is unaffected.
 4. **Given** a player briefly loses Wi-Fi, **when** they reconnect with their session token, **then** their accepted score/team are restored and replayed events are idempotent.
 

@@ -5,7 +5,7 @@ The product requirements are split into focused Spec Kit feature specifications.
 ## Feature specifications
 
 1. [Offline Host and local delivery](002-offline-host/spec.md) — laptop-hosted runtime, local Wi-Fi, fresh app delivery, secure local HTTPS, no-WAN gameplay.
-2. [Room, lobby, and reconnect](003-room-lobby/spec.md) — Host/Player flows, room codes, 10–40 players, Red/Blue assignment, capacity, and reconnect.
+2. [Room, lobby, and reconnect](003-room-lobby/spec.md) — Host/Player flows, room codes, 2–40 players, Red/Blue assignment, capacity, and reconnect.
 3. [Motion controls and calibration](004-motion-controls/spec.md) — smartphone sensors, permission, safe handling, gesture recognition, and touch fallback.
 4. [Dance modes, music, and Host video](005-modes-media/spec.md) — four modes, 90-second rounds, curated local audio/video, scoring progression, and sync.
 5. [Results, privacy, and quality](006-results-privacy/spec.md) — 24-hour recap, deletion, security, accessibility, compatibility, and success measures.
@@ -16,6 +16,7 @@ The product requirements are split into focused Spec Kit feature specifications.
 - Players accept a one-time trusted HTTPS setup for the laptop's local origin so supported browsers can request motion permission. The certificate lifecycle and device compatibility still need technical validation.
 - Offline MVP uses random local Host/player session tokens; Host controls are available from the Host browser session only. Firebase Auth, Realtime Database, Cloud Functions, Storage, and GitHub Pages are not in the active-match path. Firebase may be considered later for an explicitly online mode.
 - Players hold the phone securely at chest/waist level and perform small guided motions.
+- Rooms now support 2–40 players, excluding the Host; the Host requires at least two connected, ready players to start.
 - A match includes Rhythm Dance, Crazy Dance, and Team Battle in a Host-selected order, then Final Battle last. Team Battle prompts alternate Red and Blue. Cumulative team points decide the match.
 - The prototype scoring version 1 uses `PERFECT`/`GREAT`/`COOL`/`BAD` windows of 55/110/180/260 ms, base points 100/70/40/10 (MISS 0), combo reset on BAD/MISS, and +10% multiplier per 10 consecutive judgements. These are provisional implementation defaults inspired by Audition; they need gameplay review before release.
 - Host runs on Windows 11. If the Host app/laptop is interrupted during a match, that match ends and cannot be recovered. Temporary player Wi-Fi reconnect is supported only while Host remains active.

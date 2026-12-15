@@ -5,7 +5,7 @@
 ## Phase 0 — Resolve decisions and readiness
 
 - [x] T001 Record MVP product defaults: Host browser session token; scoring v1 timing windows/points/combo; alternating Team Battle prompts; self-produced MP4 soundtrack; automatic balancing with no manual team reassignment; English UI; Firebase deferred; GitHub Pages preview/download only. Certificate lifecycle is tracked separately in T011.
-- [ ] T002 Confirm 40-player Wi-Fi event-rate budget, Windows 11 Host laptop profile, LAN topology/client-isolation expectations, response/sync SLO measurement, and local data policy.
+- [ ] T002 Confirm 2–40-player Wi-Fi event-rate budget, Windows 11 Host laptop profile, LAN topology/client-isolation expectations, response/sync SLO measurement, and local data policy.
 - [ ] T003 Package self-produced guide videos as local MP4 files with embedded soundtrack and beat metadata; verify the organizer's music/video rights before public distribution or playback where required.
 - [ ] T004 Define threat model, local-network trust, player-agreement responsibility outside the game, no-analytics policy, and whether the app may require local certificates or a separate player app.
 

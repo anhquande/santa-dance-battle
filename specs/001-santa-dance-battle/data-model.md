@@ -22,7 +22,7 @@ Offline match data lives on the Host laptop in an embedded SQLite database and a
 - Players receive random local session IDs and scoped tokens on join. The token hash is stored; the raw token is returned once and kept in the player's browser session storage.
 - The Host session is created by the laptop runtime. Whether to require a local PIN or an optional online account is an unresolved product decision. An interrupted Host session is not recoverable; any persisted interrupted match is marked ABORTED on startup and is not resumed.
 - Room code is discovery only. It is not a host credential; host control uses a separate random secret that must not be exposed in a player QR code.
-- Host is separate from the 10–40 player capacity. Each active player has exactly one team, Red or Blue. Team assignment maintains a count difference <= 1.
+- Host is separate from the 2–40 player capacity. Each active player has exactly one team, Red or Blue. Team assignment maintains a count difference <= 1.
 - Player names are plain text, length-limited (suggest 2–20 Unicode grapheme clusters), escaped/rendered as text, and need not be unique.
 - No raw motion samples, Firebase Auth records, or online account tokens are stored in the local match database.
 - Self-produced MP4 files reside in the local media directory and include the round soundtrack; the guide-video manifest stores genre, BPM, beat offset and asset path. The organizer is responsible for ensuring rights/ownership for embedded music. Do not accept player media uploads.
@@ -44,7 +44,7 @@ Offline match data lives on the Host laptop in an embedded SQLite database and a
   "createdAt": 1797030000000,
   "completedAt": null,
   "recapExpiresAt": null,
-  "settings": {"minPlayers": 10, "maxPlayers": 40, "roundDurationMs": 90000, "playlistId": "holiday-mix-v1"},
+  "settings": {"minPlayers": 2, "maxPlayers": 40, "roundDurationMs": 90000, "playlistId": "holiday-mix-v1"},
   "playerCount": 18,
   "teamCounts": {"RED": 9, "BLUE": 9},
   "activeRoundId": null

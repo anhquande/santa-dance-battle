@@ -23,7 +23,7 @@ As a host, I can run the game from my personal laptop, serve a fresh app and app
 ## Acceptance criteria
 
 1. **Given** WAN access is disconnected and the Host laptop plus phones share a local Wi-Fi network, **when** the Host starts the local runtime, **then** the laptop serves the app and creates a room without an online request.
-2. **Given** the local runtime is active, **when** 10–40 players join, **then** room state, media, rounds, scores, and results continue without Firebase or other WAN requests.
+2. **Given** the local runtime is active, **when** 2–40 players join, **then** room state, media, rounds, scores, and results continue without Firebase or other WAN requests.
 3. **Given** the player phone has completed the one-time trusted HTTPS setup, **when** the player taps Enable motion, **then** the browser requests sensor permission from the secure local origin.
 4. **Given** the Host process or laptop is interrupted, **when** players lose the authoritative Host connection, **then** the match is marked interrupted and no client continues scoring or claims that the match was recovered.
 
