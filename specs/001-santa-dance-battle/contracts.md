@@ -67,6 +67,8 @@ Clients MUST NOT write room phase, round state, prompt schedule, team assignment
 - Categories: `CHRISTMAS`, `POP`, `FUNK`, `DISCO`, `ELECTRONIC`.
 - Laptop server time is authoritative. Player device time is advisory and corrected by local request/response samples.
 - Local guest identity is session-scoped. Cross-device recovery and optional Firebase identity linking are not specified for MVP.
+- Player presence becomes offline after 15 seconds without a successful heartbeat. The server retains the session for 30 seconds from the last heartbeat; reconnecting with the same token before expiry restores the same roster entry, team, and score. At expiry, the old session is removed and its slot is freed.
+- An unchanged `LOBBY`, inter-round `RESULTS`, or `ABORTED` room expires after 60 minutes. Completed results follow their separate 24-hour recap retention.
 - A match and all media remain available over local Wi-Fi when WAN is disconnected. Firebase services, GitHub Pages, STUN/TURN, and external streaming are not in the active match path.
 - Completed result summaries are available to local room members for 24h. Local cleanup deletes room membership, player/team round scores, prompts, event receipts, result summary and guest profiles after that window. Whether a future online identity exists is separate and unresolved. No persistent leaderboard/history API exists in MVP.
 

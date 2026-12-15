@@ -28,8 +28,10 @@
 3. **Given** a room already has 40 players, **when** another player joins, **then** the request is refused and existing play is unaffected.
 4. **Given** a player briefly loses Wi-Fi, **when** they reconnect with their session token, **then** their accepted score/team are restored and replayed events are idempotent.
 
-## Open decisions
+## Adopted MVP choices
 
-- Whether the Host can manually move players or lock teams.
-- Whether a disconnected player keeps a roster slot after the 30-second recovery window.
-- Local Host credential policy; idle-room expiry.
+- Teams are assigned automatically to the smaller team; Host manual reassignment/lock controls are out of MVP.
+- A player becomes visibly disconnected after 15 seconds without heartbeat. The Host retains their slot for a 30-second reconnect window; after that the session is removed and the slot is freed. The old token is rejected and the player must join again with the room code.
+- Player reconnect reuses the same session token and in-memory identity while the Host process remains active. A Host restart ends the room.
+- Unstarted Lobby, inter-round Results, and explicitly aborted rooms expire after 60 minutes without a room mutation. Completed match recaps follow the 24-hour results-retention rule.
+- Host controls use a random token held in the Host browser session. Offline play does not require Firebase Auth.
