@@ -1,0 +1,26 @@
+{
+  "name": "santa-dance-battle",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p host-runtime/tsconfig.json",
+    "build": "npm run typecheck && vite build",
+    "host": "tsx host-runtime/src/main.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.15.30",
+    "@types/qrcode": "^1.5.5",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.20.3",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

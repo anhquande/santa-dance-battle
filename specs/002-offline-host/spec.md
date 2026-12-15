@@ -1,7 +1,7 @@
 # Feature Specification: Offline Host and Local Delivery
 
 **Priority**: P1
-**Status**: Product requirements confirmed; secure-origin implementation details remain open.
+**Status**: Product decisions recorded; trusted LAN HTTPS remains a release blocker.
 
 ## User story
 
@@ -16,7 +16,7 @@ As a host, I can run the game from my personal laptop, serve a fresh app and app
 - **OH-005**: The laptop MUST serve the app from a browser-recognized secure local HTTPS origin. Players accept a one-time trusted-origin setup before using motion sensors.
 - **OH-006**: If local sensor access cannot be established or permission is denied, the app MUST clearly explain the state and offer touch controls.
 - **OH-007**: GitHub Pages and Firebase MAY support optional online download, catalog distribution, or post-match sync, but MUST NOT be required during an offline match.
-- **OH-008**: The Host runtime MUST bind to the intended local Wi-Fi interface and MUST NOT expose host controls to unauthenticated LAN clients.
+- **OH-008**: The Host runtime MUST bind to the selected local Wi-Fi IPv4 address and MUST reject cross-origin HTTP and WebSocket requests. Host controls MUST require the Host session token.
 - **OH-009**: The supported Host operating system MUST be Windows 11.
 - **OH-010**: If the Host application or laptop is interrupted, the active match MUST be treated as aborted and MUST NOT be resumed or recovered. Players MUST be told the room has ended and must rejoin a newly created room if the Host starts again.
 
@@ -27,9 +27,14 @@ As a host, I can run the game from my personal laptop, serve a fresh app and app
 3. **Given** the player phone has completed the one-time trusted HTTPS setup, **when** the player taps Enable motion, **then** the browser requests sensor permission from the secure local origin.
 4. **Given** the Host process or laptop is interrupted, **when** players lose the authoritative Host connection, **then** the match is marked interrupted and no client continues scoring or claims that the match was recovered.
 
-## Open decisions
+## Adopted MVP choices
 
-- Local Host authorization method (local PIN, laptop-only control, or another approach).
-- Trusted certificate provisioning, rotation, removal, and local hostname/discovery flow.
-- Whether Firebase and GitHub Pages remain as optional online services.
-- Idle-room expiry for rooms that were not interrupted during an active match.
+- Host control is scoped to the random token held in the Host browser session; do not expose it through the room QR or player projection.
+- Firebase is deferred to a separate future online mode. GitHub Pages may distribute an optional preview/build but does not host local match authority.
+- HTTPS binds to the selected LAN IPv4 when certificate/key environment variables are present; otherwise the runtime remains loopback-only.
+
+## Remaining release decisions and evidence
+
+- Trusted certificate provisioning, rotation, removal, local name resolution, and phone setup still need a safe design and physical iOS Safari/Android Chrome validation. Do not instruct players to bypass browser warnings.
+- Idle-room expiry for rooms that were not interrupted during an active match remains to be implemented.
+- The implementation chooses loopback HTTP for laptop-only local development; phones cannot join this mode. LAN availability is conditional on trusted HTTPS setup.

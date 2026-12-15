@@ -8,6 +8,7 @@ Every client command uses `{schemaVersion:1, requestId, type, roomId?, sessionTo
 
 - Transport is a secure local origin plus `wss://` (or WebSocket upgraded from the same trusted HTTPS origin). Phones complete the accepted one-time certificate trust setup before sensor permission is requested.
 - The laptop creates random local session IDs and scoped session tokens. Firebase Auth is not required for a match. Player tokens are private to each browser session and are not room codes.
+- The Host token is held only by the Host browser session. HTTP and WebSocket requests carrying an Origin header must match the served origin; the local server does not enable cross-origin access.
 - Room code is discovery only, not host authorization. Host controls require a separate host token and remain hidden from player clients.
 - Suggested bounds: display name 2–20 graphemes; payload <= 2 KB; unknown fields/enums are rejected; enforce per-session and per-room rate limits. Raw accelerometer/gyro/orientation samples and client-supplied scores are forbidden.
 - Commands are idempotent by `requestId`; gesture submissions are idempotent by `eventId`. Retries return their original result.
@@ -35,9 +36,15 @@ Request: `{requestId, roomId, hostSessionToken, expectedRevision, payload:{mode?
 
 Host-token commands include `expectedRevision`. Server validates phase transitions, records remaining duration on pause, schedules a fresh shared start on resume, and finalizes results once. Final Battle always follows the three host-ordered regular modes; match winner is cumulative team points.
 
+### `host.updateSettings`
+
+Request: `{requestId, roomId, hostSessionToken, expectedRevision, payload:{modes:[mode1,mode2,mode3,"FINAL_BATTLE"]}}`. Allowed only in the lobby. The first three entries must be a permutation of Rhythm Dance, Crazy Dance, and Team Battle; Final Battle is fixed last.
+
 ### `player.submitGesture`
 
 Request: `{requestId,eventId,roomId,roundId,promptId,sequence,clientEventAtEpochMs,gesture,inputMethod}` where gesture is one of `SHAKE`, `TILT_LEFT`, `TILT_RIGHT`, `RAISE`, `LOWER`, `ROTATE_CW`, `ROTATE_CCW` and input method is `MOTION` or `TOUCH`. Server checks session, membership, room/round phase, prompt, active Team Battle turn, sequence, timestamp skew, gesture match and rate limit; scores idempotently. Response contains accepted/rejected status, reason, Audition-inspired judgement (`PERFECT`, `GREAT`, `COOL`, `BAD`, or `MISS`), points, combo and score delta. Timing windows, points and combo multipliers come from the versioned scoring configuration. Server accepts no raw sensor vector, client points, client team, or client target time.
+
+Scoring version 1 prototype defaults: absolute timing windows are PERFECT ≤55 ms, GREAT ≤110 ms, COOL ≤180 ms, BAD ≤260 ms, otherwise MISS; base points are 100/70/40/10/0. BAD or MISS resets combo. Every 10 consecutive non-BAD judgements add a 0.1 multiplier. Team Battle prompts alternate Red/Blue. These defaults need playtesting before release.
 
 ## Server events / subscriptions
 

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+host-runtime/data/*.sqlite*
+host-runtime/certs/*
+host-runtime/media/*.mp4
+!host-runtime/media/README.md
+.env

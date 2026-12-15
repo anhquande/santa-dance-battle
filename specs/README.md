@@ -14,14 +14,17 @@ The product requirements are split into focused Spec Kit feature specifications.
 
 - No Internet is required during a match. The Host laptop serves a fresh app and local media to phones on local Wi-Fi and is authoritative for the match.
 - Players accept a one-time trusted HTTPS setup for the laptop's local origin so supported browsers can request motion permission. The certificate lifecycle and device compatibility still need technical validation.
-- Host account + Firebase anonymous-player sign-in was the earlier online proposal. Offline sessions use local identities; the local Host authorization mechanism and any optional Firebase role remain unresolved.
+- Offline MVP uses random local Host/player session tokens; Host controls are available from the Host browser session only. Firebase Auth, Realtime Database, Cloud Functions, Storage, and GitHub Pages are not in the active-match path. Firebase may be considered later for an explicitly online mode.
 - Players hold the phone securely at chest/waist level and perform small guided motions.
-- A match includes Rhythm Dance, Crazy Dance, Team Battle, then Final Battle last. The Host orders the first three; cumulative team points decide the match.
-- Scoring uses Audition-inspired `PERFECT`, `GREAT`, `COOL`, `BAD`, and `MISS` timing judgements with combo scoring. The team with more cumulative points wins; equal totals are a draw. Exact timing windows, point values, and combo multipliers remain to be set.
+- A match includes Rhythm Dance, Crazy Dance, and Team Battle in a Host-selected order, then Final Battle last. Team Battle prompts alternate Red and Blue. Cumulative team points decide the match.
+- The prototype scoring version 1 uses `PERFECT`/`GREAT`/`COOL`/`BAD` windows of 55/110/180/260 ms, base points 100/70/40/10 (MISS 0), combo reset on BAD/MISS, and +10% multiplier per 10 consecutive judgements. These are provisional implementation defaults inspired by Audition; they need gameplay review before release.
 - Host runs on Windows 11. If the Host app/laptop is interrupted during a match, that match ends and cannot be recovered. Temporary player Wi-Fi reconnect is supported only while Host remains active.
 - Each self-produced local MP4 guide video contains the round soundtrack; it is the only audio source for that round. The MP4 catalog spans Christmas, Pop, Funk, Disco, and Electronic music; soundtrack rights/ownership remain a launch gate.
 - The game has no analytics/telemetry and does not collect ages or implement in-game consent. The Host/organizer handles player agreement outside the game.
 - Results remain available for 24 hours, then local session data and guest profiles are deleted. No persistent player leaderboard is planned.
+- Automatic team balancing assigns each new player to the currently smaller team; manual reassignment is out of MVP. The current UI language is English.
+- The prototype serves HTTP on loopback by default. LAN play requires a trusted local HTTPS certificate; safe certificate provisioning, rotation, removal, and physical iOS Safari/Android Chrome validation remain unresolved release blockers. No MP4 samples are bundled; organizers supply self-produced assets.
+- GitHub Pages may host an optional download or preview only. It cannot provide the authoritative offline match runtime.
 - Results remain available for 24 hours, then local session data and guest profiles are deleted. No persistent player leaderboard is planned.
 
 ## Shared design artifacts

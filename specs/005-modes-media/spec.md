@@ -12,9 +12,9 @@
 
 - **MM-001**: Every gameplay round MUST last 90 seconds, with authoritative start/end time assigned by the Host laptop.
 - **MM-002**: The game MUST include Rhythm Dance, Crazy Dance, Team Battle, and Final Battle.
-- **MM-003**: Rhythm Dance, Crazy Dance, and Team Battle MUST occur in Host-configured order; Final Battle MUST be last.
+- **MM-003**: Rhythm Dance, Crazy Dance, and Team Battle MUST occur in Host-configured order; Final Battle MUST be last. The Host may reorder the first three while in the lobby.
 - **MM-004**: Each player gesture MUST receive an Audition-inspired timing judgement: `PERFECT`, `GREAT`, `COOL`, `BAD`, or `MISS`, ordered from best to worst. Judgements award points by a versioned scoring table. The game MUST track consecutive-judgement combos and apply configured combo bonuses/multipliers. The Host runtime MUST aggregate accepted points for each team across every round. The team with the higher cumulative total wins; equal totals MUST produce a draw.
-- **MM-005**: Judgement windows MUST be determined from the authoritative prompt/beat time and Host clock. A gesture outside the valid window or no gesture MUST be judged `MISS`; duplicated, stale, or invalid gestures MUST NOT score. Exact timing windows, base points, combo reset/bonus rules, and multiplier thresholds remain product decisions and MUST be versioned before implementation.
+- **MM-005**: Judgement windows MUST be determined from the authoritative prompt/beat time and Host clock. A gesture outside the valid window or no gesture MUST be judged `MISS`; duplicated, stale, or invalid gestures MUST NOT score. Prototype scoring version 1 uses PERFECT ≤55 ms/100 points, GREAT ≤110 ms/70 points, COOL ≤180 ms/40 points, BAD ≤260 ms/10 points, otherwise MISS/0 points. BAD/MISS resets combo; each 10 consecutive non-BAD judgements add a 0.1 multiplier. The scoring version is sent with room state and must remain fixed for a match. These are playtest defaults, not audited parity with the Audition game.
 - **MM-006**: The game MUST provide a curated catalog spanning Christmas, Pop, Funk, Disco, and Electronic music. Each self-produced MP4 guide video MUST contain its own audio soundtrack; the video soundtrack is the round's audio source and MUST NOT be duplicated by a separately playing music track. Each catalog entry MUST identify category, BPM, beat offset, duration, and video asset.
 - **MM-007**: Self-produced MP4 guide videos and their embedded soundtracks MUST be stored on the Host laptop before offline play. The game catalog MUST record the organizer's rights/ownership reference and any territory/context restrictions for each soundtrack before distribution or playback where required.
 - **MM-008**: Guide videos MUST be self-produced MP4 files stored on the Host laptop. The Host laptop MUST play the selected Just Dance-style guide video locally and synchronize it with the shared round schedule, music, and prompts.
@@ -31,5 +31,5 @@
 
 ## Open decisions
 
-- Exact judgement timing windows, points by judgement, combo behavior/multipliers, mode prompt schedules, and Team Battle turn structure.
+- Gesture prompt cadence/content and the final balance review of scoring defaults; Team Battle prompts alternate Red and Blue in the prototype.
 - Actual soundtrack/catalog content, beat metadata, and rights/ownership documentation for each self-produced MP4 soundtrack.

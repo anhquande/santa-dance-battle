@@ -1,10 +1,10 @@
 # Future Implementation Tasks: Santa Dance Battle
 
-Planning only. These tasks are not executed by this specification request. No application source code, local server, Firebase resources, tests, or deployment artifacts are created here.
+**Status**: Ready for implementation (Sẵn sàng triển khai). The tasks below are implementation work and remain incomplete until checked off with evidence.
 
 ## Phase 0 — Resolve decisions and readiness
 
-- [ ] T001 Approve remaining product decisions across the focused feature specs and `specs/README.md`: local Host control/authentication, exact Audition-inspired judgement windows/points/combo rules and Team Battle turns, MP4 soundtrack ownership, manual team changes, language, local certificate provisioning/revocation, and optional Firebase scope.
+- [x] T001 Record MVP product defaults: Host browser session token; scoring v1 timing windows/points/combo; alternating Team Battle prompts; self-produced MP4 soundtrack; automatic balancing with no manual team reassignment; English UI; Firebase deferred; GitHub Pages preview/download only. Certificate lifecycle is tracked separately in T011.
 - [ ] T002 Confirm 40-player Wi-Fi event-rate budget, Windows 11 Host laptop profile, LAN topology/client-isolation expectations, response/sync SLO measurement, and local data policy.
 - [ ] T003 Package self-produced guide videos as local MP4 files with embedded soundtrack and beat metadata; verify the organizer's music/video rights before public distribution or playback where required.
 - [ ] T004 Define threat model, local-network trust, player-agreement responsibility outside the game, no-analytics policy, and whether the app may require local certificates or a separate player app.
@@ -65,3 +65,9 @@ Planning only. These tasks are not executed by this specification request. No ap
 3. **M2 Input works**: T017–T021 complete; motion and touch paths validated on supported phones.
 4. **M3 Playable offline game**: T022–T028 complete for all modes and 90-second rounds using local media.
 5. **M4 Release candidate**: T029–T035 and T038 complete with no unresolved critical security, licensing, sensor, or offline risks. T036 is optional; T037 is conditional.
+
+## Prototype progress (not release validation)
+
+Implemented in the repository: framework-free TypeScript/Vite UI; local Node Host room creation and guest join; six-digit join code and QR; balanced teams and ready state; WebSocket snapshots and player reconnect attempts; Host-selected ordering for the first three modes with Final Battle fixed last; 90-second rounds; basic sensor permission/classification and touch gestures; versioned Audition-inspired scoring defaults; local MP4 selection/playback with byte-range serving; local SQLite recap storage and cleanup timer.
+
+Still incomplete or unvalidated: trusted LAN HTTPS/certificate workflow; media manifest/beat metadata and bundled video files; reliable shared beat/audio scheduling; robust calibration and device behavior; Host state/data model parity; automatic 24-hour deletion of all player/session data; room idle expiry; 40-player load/security/accessibility review; and physical iOS Safari/Android Chrome validation. The prototype's build currently passes TypeScript and Vite production compilation, but this is not acceptance evidence for these tasks.
